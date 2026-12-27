@@ -25,7 +25,7 @@
     "test": "TZ=Asia/Shanghai node --test tests/*.test.mjs"
   },
   "engines": {
-    "dsh": "^0.3.0-rc.1"
+    "dsh": "^0.4.0-rc.1"
   },
   "dsh": {
     "bundle": {

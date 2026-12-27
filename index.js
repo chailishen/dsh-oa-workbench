@@ -2,7 +2,7 @@ import { OaError } from './mcp.js';
 import { OA_ROUTE, OaService, createOaHandler, resolveOaConfig } from './server.js';
 
 export const name = 'oa-workbench';
-export const inject = ['connection', 'connection.authentication', 'credentials'];
+export const inject = ['connection', 'connection:authentication', 'credentials'];
 
 export function apply(ctx, config = {}) {
   const normalized = resolveOaConfig(config);
