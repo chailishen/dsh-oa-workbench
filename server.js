@@ -72,7 +72,7 @@ export function resolveOaConfig(raw = {}) {
     : [...DEFAULT_PRESET_WORKFLOWS];
   return {
     environment,
-    prefix: environment === 'production' ? 'oa' : 'testoa',
+    prefix: environment === 'production' ? 'product_oa' : 'oa',
     gatewayUrl: String(raw.gatewayUrl || DEFAULT_GATEWAY_URL).trim(),
     oaWebOrigin: normalizeWebOrigin(raw.oaWebOrigin ?? raw.oaBaseUrl ?? raw.oaWebUrl),
     timeoutMs: clamp(raw.timeoutMs ?? raw.requestTimeoutMs, 30_000, 1_000, 120_000),

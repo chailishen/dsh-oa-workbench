@@ -19,9 +19,9 @@
 
 Host 插件通过 **Streamable HTTP MCP** 调用当前 AgentOS MCP 网关中的 OA 工具：
 
-- 测试环境工具前缀：`testoa-`（默认；联调使用）
-- 正式环境工具前缀：`oa-`
-- 实际使用 `testoa-oa_profile_show`、`testoa-oa_workflow_todo_list`、`testoa-oa_workflow_todo_count`、`testoa-oa_workflow_my_list`、`testoa-oa_workflow_my_count`、`testoa-oa_workflow_templates`、`testoa-oa_workflow_logs` 等当前 MCP 工具。旧版 `huaqing_oa_*` 文档不是本插件的接口来源。
+- 测试环境工具前缀：`oa-`（默认；联调使用）
+- 正式环境工具前缀：`product_oa-`
+- 实际使用 `oa-oa_profile_show`、`oa-oa_workflow_todo_list`、`oa-oa_workflow_todo_count`、`oa-oa_workflow_my_list`、`oa-oa_workflow_my_count`、`oa-oa_workflow_templates`、`oa-oa_workflow_logs` 等当前 MCP 工具（正式环境对应 `product_oa-` 前缀）。旧版 `huaqing_oa_*` 文档不是本插件的接口来源。
 - 不调用本地 `huaqing` CLI；不把模拟数据当作 OA 数据。
 
 凭据使用 DSH 凭据引用（默认 `MCP_AGENTOS_TOKEN`），由 Host 侧读取；客户端浏览器代码只访问同源的 `/api/oa-workbench`，不接触令牌。
@@ -32,7 +32,7 @@ Host 插件通过 **Streamable HTTP MCP** 调用当前 AgentOS MCP 网关中的 
 
 | 字段 | 默认值 | 说明 |
 |---|---|---|
-| `environment` | `test` | `test` 使用 `testoa-`；`production` 使用 `oa-` |
+| `environment` | `test` | `test` 使用 `oa-`；`production` 使用 `product_oa-` |
 | `gatewayUrl` | `http://192.168.2.11/api/ai-gateway/api/v1/mcp/` | AgentOS MCP 网关地址 |
 | `oaWebOrigin` | 空 | OA 网页站点地址（协议 + 主机，例如 `https://oa.example.com`）。当前 MCP 返回的 `pcUrl`/`formUrl` 是 `/sp/workflow/flowpage/view/...` 相对路径；配置此项后会拼成可点击的 OA 原单链接，留空时不显示链接，避免跳到 DSH 自身路径 |
 | `credentialRef` | `MCP_AGENTOS_TOKEN` | 保存 AgentOS 令牌的 DSH 凭据引用；令牌不写入 bundle |

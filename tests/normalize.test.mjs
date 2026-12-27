@@ -191,12 +191,12 @@ test('gateway envelope errors are thrown rather than treated as empty data', () 
 test('config defaults to testOA and preserves preset workflow configuration', () => {
   const config = resolveOaConfig({});
   assert.equal(config.environment, 'test');
-  assert.equal(config.prefix, 'testoa');
+  assert.equal(config.prefix, 'oa');
   assert.equal(config.gatewayUrl, 'http://192.168.2.11/api/ai-gateway/api/v1/mcp/');
   assert.deepEqual(config.presetWorkflows, [
     '出差申请-产研院', '科研项目差旅费报销', '请假流程', '合同用印', '业务接待报销',
   ]);
-  assert.equal(resolveOaConfig({ environment: 'production' }).prefix, 'oa');
+  assert.equal(resolveOaConfig({ environment: 'production' }).prefix, 'product_oa');
   assert.equal(resolveOaConfig({ oaWebOrigin: 'https://oa.example.test/' }).oaWebOrigin, 'https://oa.example.test');
   assert.equal(resolveOaConfig({ oaWebOrigin: 'javascript:alert(1)' }).oaWebOrigin, '');
 });

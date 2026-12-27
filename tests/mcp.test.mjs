@@ -9,7 +9,7 @@ function jsonResponse(body, headers = {}) {
   });
 }
 
-test('MCP client initializes once and calls the prefixed testOA tool', async () => {
+test('MCP client initializes once and calls the prefixed test OA tool', async () => {
   const calls = [];
   const fetchImpl = async (url, options) => {
     const payload = JSON.parse(options.body);
@@ -36,7 +36,7 @@ test('MCP client initializes once and calls the prefixed testOA tool', async () 
   };
   const client = new OaMcpClient({
     endpoint: 'http://oa.example.test/mcp', token: 'secret-token',
-    prefix: 'testoa', fetchImpl,
+    prefix: 'oa', fetchImpl,
   });
   const result = await client.callTool('oa_workflow_todo_count', { workflowId: '123' });
   assert.equal(result.data.count, '7');
@@ -44,7 +44,7 @@ test('MCP client initializes once and calls the prefixed testOA tool', async () 
   assert.equal(calls[0].payload.method, 'initialize');
   assert.equal(calls[1].payload.method, 'notifications/initialized');
   assert.equal(calls[2].payload.method, 'tools/call');
-  assert.equal(calls[2].payload.params.name, 'testoa-oa_workflow_todo_count');
+  assert.equal(calls[2].payload.params.name, 'oa-oa_workflow_todo_count');
   assert.deepEqual(calls[2].payload.params.arguments, { workflowId: '123' });
   assert.equal(calls[2].headers.Authorization, 'Bearer secret-token');
   assert.equal(calls[2].headers['Mcp-Session-Id'], 'session-1');
@@ -85,7 +85,7 @@ test('MCP tool errors become OaError and are not treated as empty results', asyn
     });
   };
   const client = new OaMcpClient({
-    endpoint: 'http://oa.example.test/mcp', token: 't', prefix: 'testoa', fetchImpl,
+    endpoint: 'http://oa.example.test/mcp', token: 't', prefix: 'oa', fetchImpl,
   });
   await assert.rejects(
     () => client.callTool('oa_workflow_template_schema', { workflowId: '1' }),
