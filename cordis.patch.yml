@@ -1,0 +1,9 @@
+- insert:
+    - id: oa-workbench
+      name: '@local/dsh-oa-workbench'
+      config:
+        environment: test
+        gatewayUrl: 'http://192.168.2.11/api/ai-gateway/api/v1/mcp/'
+        # OA web origin used only to turn the relative pcUrl/formUrl from MCP into links.
+        oaWebOrigin: 'http://192.168.70.7:20600'
+        credentialRef: MCP_AGENTOS_TOKEN
